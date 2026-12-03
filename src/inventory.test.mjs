@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {free,allocate,transition} from './inventory.mjs';
+const initial=()=>({volumes:{1:{capacity:10,used:2},2:{capacity:5,used:1}},allocations:[]});
+test('reserve path atomically and reject excess',()=>{const s=allocate(initial(),[1,2],4,'Demo','Reserved','R1');assert.equal(free(s.volumes[2],s.allocations,2),0);assert.throws(()=>allocate(s,[1,2],1,'Other','Reserved','R2'));assert.equal(s.allocations.length,1)});
+test('rent reservation without double counting; release restores',()=>{let s=allocate(initial(),[1],3,'Demo','Reserved','R1');s=transition(s,'R1','Rented');assert.equal(free(s.volumes[1],s.allocations,1),5);s=transition(s,'R1','Released');assert.equal(free(s.volumes[1],s.allocations,1),8)});
+test('cancel and invalid transition',()=>{let s=allocate(initial(),[1],3,'Demo','Reserved','R1');s=transition(s,'R1','Cancelled');assert.equal(free(s.volumes[1],s.allocations,1),8);assert.throws(()=>transition(s,'R1','Rented'))});
