@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>MARIO synthetic Bangkok network</name>
+<Placemark><name>KML-1</name><Point><coordinates>100.5,13.75,0</coordinates></Point></Placemark>
+<Placemark><name>KML-2</name><Point><coordinates>100.51,13.76,0</coordinates></Point></Placemark>
+<Placemark><name>KML-3</name><Point><coordinates>100.51,13.74,0</coordinates></Point></Placemark>
+<Placemark><name>KML-4</name><Point><coordinates>100.52,13.75,0</coordinates></Point></Placemark>
+<Placemark><name>KML-5</name><Point><coordinates>100.53,13.76,0</coordinates></Point></Placemark>
+<Placemark><name>KML-6</name><Point><coordinates>100.53,13.74,0</coordinates></Point></Placemark>
+<Placemark><name>D-1</name><ExtendedData><Data name="cost"><value>2</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>2</value></Data></ExtendedData><LineString><coordinates>100.5,13.75,0 100.51,13.76,0</coordinates></LineString></Placemark>
+<Placemark><name>D-2</name><ExtendedData><Data name="cost"><value>3</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>6</value></Data></ExtendedData><LineString><coordinates>100.51,13.76,0 100.53,13.76,0</coordinates></LineString></Placemark>
+<Placemark><name>D-3</name><ExtendedData><Data name="cost"><value>3</value></Data><Data name="capacity"><value>12</value></Data><Data name="used"><value>2</value></Data></ExtendedData><LineString><coordinates>100.5,13.75,0 100.51,13.74,0</coordinates></LineString></Placemark>
+<Placemark><name>D-4</name><ExtendedData><Data name="cost"><value>4</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>1</value></Data></ExtendedData><LineString><coordinates>100.51,13.74,0 100.53,13.74,0</coordinates></LineString></Placemark>
+<Placemark><name>D-5</name><ExtendedData><Data name="cost"><value>2</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>0</value></Data></ExtendedData><LineString><coordinates>100.53,13.76,0 100.53,13.74,0</coordinates></LineString></Placemark>
+<Placemark><name>D-6</name><ExtendedData><Data name="cost"><value>2</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>0</value></Data></ExtendedData><LineString><coordinates>100.51,13.76,0 100.52,13.75,0</coordinates></LineString></Placemark>
+<Placemark><name>D-7</name><ExtendedData><Data name="cost"><value>2</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>0</value></Data></ExtendedData><LineString><coordinates>100.51,13.74,0 100.52,13.75,0</coordinates></LineString></Placemark>
+<Placemark><name>D-8</name><ExtendedData><Data name="cost"><value>2</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>1</value></Data></ExtendedData><LineString><coordinates>100.52,13.75,0 100.53,13.76,0</coordinates></LineString></Placemark>
+<Placemark><name>D-9</name><ExtendedData><Data name="cost"><value>3</value></Data><Data name="capacity"><value>10</value></Data><Data name="used"><value>1</value></Data></ExtendedData><LineString><coordinates>100.52,13.75,0 100.53,13.74,0</coordinates></LineString></Placemark>
+</Document></kml>
