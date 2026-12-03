@@ -1,5 +1,5 @@
 import {free,allocate,transition} from './inventory.mjs';
-import {Inventory} from './Inventory';
+import {Inventory} from './Inventory.tsx';
 import {kShortest} from './routing.mjs';
 import React,{useEffect,useRef,useState} from 'react';import{createRoot}from'react-dom/client';import maplibregl from'maplibre-gl';import 'maplibre-gl/dist/maplibre-gl.css';import * as echarts from 'echarts';import './style.css';
 const provinces=[['Bangkok',100.50,13.75],['Chiang Mai',98.98,18.79],['Khon Kaen',102.83,16.44],['Phuket',98.34,7.88]] as const;
