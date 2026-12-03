@@ -1,6 +1,6 @@
 services:
   db:
-    image: pgrouting/pgrouting:16-3.4-3.6
+    image: pgrouting/pgrouting:16-3.5-3.7
     environment:
       POSTGRES_USER: mario
       POSTGRES_PASSWORD: mario
