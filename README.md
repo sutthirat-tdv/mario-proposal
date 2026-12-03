@@ -19,3 +19,7 @@ Use Planner, Duct inventory, Reservations & rentals, and Settings in the navigat
 ## Route comparison (v0.4)
 
 Planner accepts 0–10 alternative paths (default 3), in addition to the primary. Yen's algorithm returns up to the requested number of distinct loopless capacity-feasible paths ranked by cost. Select any candidate to inspect ordered nodes and per-duct occupancy, reservations, rentals, free capacity, and projected free capacity after allocation. The primary remains orange; the selected alternative is blue dashed except shared primary edges. Alternatives need not be edge-disjoint. Reserve or rent the selected path. Changes to demand, capacity, endpoints, or allocations invalidate results; recalculate. Costs and volumes are synthetic; routing remains frontend-local. Run `node --test src/*.test.mjs`. Browser build and integration remain unverified.
+
+## Route display controls (v0.5)
+
+Every calculated route has its own visibility checkbox and color picker. Use Show all, Alternatives only, Show selected only, Hide all, or Reset colors in Route comparison. Both MapLibre and ECharts use the same display preferences. The selected visible route takes precedence on shared ducts; otherwise the lowest-ranked visible route supplies their color. Hiding a route removes its highlight, not the underlying duct network or allocation eligibility. New calculations show all routes; colors are retained by rank for the current session. No browser build or visual regression testing has been performed.
