@@ -1,0 +1,9 @@
+services:
+  db:
+    image: pgrouting/pgrouting:16-3.4-3.6
+    environment:
+      POSTGRES_USER: mario
+      POSTGRES_PASSWORD: mario
+      POSTGRES_DB: mario
+    ports: ['5432:5432']
+    volumes: ['./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro']
