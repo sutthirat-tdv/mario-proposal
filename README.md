@@ -23,3 +23,16 @@ Planner accepts 0–10 alternative paths (default 3), in addition to the primary
 ## Route display controls (v0.5)
 
 Every calculated route has its own visibility checkbox and color picker. Use Show all, Alternatives only, Show selected only, Hide all, or Reset colors in Route comparison. Both MapLibre and ECharts use the same display preferences. The selected visible route takes precedence on shared ducts; otherwise the lowest-ranked visible route supplies their color. Hiding a route removes its highlight, not the underlying duct network or allocation eligibility. New calculations show all routes; colors are retained by rank for the current session. No browser build or visual regression testing has been performed.
+
+
+## Access management (v0.6 — simulated RBAC)
+
+Use Preview as demo user and Access management as the demo administrator. Create, rename and delete unassigned roles, edit the permission matrix, and assign multiple roles to synthetic users. Protected administrator and access-management permission cannot be reassigned. Unknown identities/permissions and empty role sets deny access. Navigation and action handlers reflect grants. Changes reset on refresh.
+
+This is NOT real authentication or authorization: browser state, hardcoded data and the existing NestJS API are not a security boundary. No NT IAM, Redis sessions, backend guards, data scopes, durable role changes or real audit events are implemented. Do not use real data.
+
+Production proposal: NT IAM owns authentication/MFA/password policy. Use direct OIDC Authorization Code + PKCE with NestJS BFF if supported, SAML as fallback. ISOP owns application RBAC in PostgreSQL using immutable issuer/subject identities. Permission catalog is deployment-controlled; authorized administrators manage grants. Backend guards must enforce every protected API and resource scope separately; audit grant changes transactionally and invalidate cached permissions on revocation. Never trust frontend user identity or role. Confirm NT logout and failed-login audit integration separately.
+
+Proposed schema (not wired to app): db/rbac.sql. Apply separately with docker compose exec -T db psql -U mario -d mario < db/rbac.sql. No production administrator is seeded; bootstrap through verified IAM identity and approved provisioning.
+
+Run node --test src/*.test.mjs. Browser build, database migration and real IAM integration require validation.
