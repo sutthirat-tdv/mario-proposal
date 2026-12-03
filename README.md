@@ -36,3 +36,14 @@ Production proposal: NT IAM owns authentication/MFA/password policy. Use direct 
 Proposed schema (not wired to app): db/rbac.sql. Apply separately with docker compose exec -T db psql -U mario -d mario < db/rbac.sql. No production administrator is seeded; bootstrap through verified IAM identity and approved provisioning.
 
 Run node --test src/*.test.mjs. Browser build, database migration and real IAM integration require validation.
+
+
+## Geographic access (v0.7 — RBAC + ABAC simulation)
+
+Access management now includes a Data scope / ABAC table. The protected demo administrator has explicit global scope; planner starts with Bangkok and Chiang Mai, operator Bangkok, viewer Phuket. Edit each non-admin user's assigned provinces independently of roles. Empty scope means no network data. Switch demo users to inspect map/graph, inventory, route calculation and allocations. The planner's All authorized provinces filter never expands the user's scope.
+
+Policy: RBAC permits the action AND ABAC permits all resource endpoint provinces. A cross-province duct needs both endpoint provinces; a path/allocation needs every duct in scope. Unknown/missing resources deny access. The map and graph use the scoped subgraph; inventory and allocation lists are scoped; edits, reserve/rent, convert/cancel/release check the entire target. Capacity aggregates include hidden allocation holds on visible ducts so availability remains accurate. The global reset and default capacity update require explicit global scope plus settings:write. Scope assignment is independent of role; no arbitrary policy language or IAM integration is implemented.
+
+Proposed PostgreSQL migration: apply db/rbac.sql then db/abac.sql. Production needs trusted IAM identity, server-side policy enforcement before returning GeoJSON/vector tiles or routing, authorization over all actual provinces traversed by geometry, and transactional revalidation before allocation. Endpoint-only labels are a synthetic POC simplification. No real security boundary: the entire synthetic topology is bundled into the browser; existing NestJS endpoints are unchanged and unauthenticated. All scope edits reset on refresh. No production data or actual audit events.
+
+Run node --test src/*.test.mjs. No benchmark or browser validation claimed.

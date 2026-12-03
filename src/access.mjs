@@ -8,7 +8,7 @@ export function initialAccess(){return {roles:[
 {id:'planner',name:'Network Planner',permissions:['map:read','route:calculate','asset:read','allocation:read','path:reserve']},
 {id:'operator',name:'Operator',permissions:['map:read','asset:read','asset:write','allocation:read','path:rent','path:release']},
 {id:'viewer',name:'Viewer',permissions:['map:read','asset:read','allocation:read']}
-],users:[{id:'demo-admin',name:'Demo administrator',roleIds:['admin'],protected:true},{id:'demo-planner',name:'Demo planner',roleIds:['planner']},{id:'demo-operator',name:'Demo operator',roleIds:['operator']},{id:'demo-viewer',name:'Demo viewer',roleIds:['viewer']}]}}
+],users:[{id:'demo-admin',name:'Demo administrator',roleIds:['admin'],scopeMode:'all',provinceCodes:[],protected:true},{id:'demo-planner',name:'Demo planner',roleIds:['planner'],scopeMode:'assigned',provinceCodes:['10','50']},{id:'demo-operator',name:'Demo operator',roleIds:['operator'],scopeMode:'assigned',provinceCodes:['10']},{id:'demo-viewer',name:'Demo viewer',roleIds:['viewer'],scopeMode:'assigned',provinceCodes:['83']}]}}
 export function can(a,userId,code){const u=a.users.find(u=>u.id===userId);return permissions.some(p=>p.code===code)&&!!u&&a.roles.some(r=>u.roleIds.includes(r.id)&&r.permissions.includes(code))}
 function validateName(a,id,name){name=name.trim();if(!name||name.length>80||a.roles.some(r=>r.id!==id&&r.name.toLowerCase()===name.toLowerCase()))throw Error('Enter a unique role name (1–80 characters)');return name}
 export function createRole(a,id,name){if(!id||a.roles.some(r=>r.id===id))throw Error('Duplicate role ID');return {...a,roles:[...a.roles,{id,name:validateName(a,id,name),permissions:[]}]}}
